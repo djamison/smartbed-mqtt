@@ -29,7 +29,8 @@ describe(Switch.name, () => {
       buildSubject();
       jest.runAllTimers();
       expect(mqtt.publish).toBeCalledWith('homeassistant/switch/device_topic_switch/config', {
-        availability_topic: 'device_topic/switch/status',
+        availability: [{ topic: 'smartbed-mqtt/status' }, { topic: 'device_topic/switch/status' }],
+        availability_mode: 'all',
         device: { ...testDevice.device },
         name: 'Switch',
         payload_available: 'online',
@@ -44,7 +45,8 @@ describe(Switch.name, () => {
       buildSubject('config');
       jest.runAllTimers();
       expect(mqtt.publish).toBeCalledWith('homeassistant/switch/device_topic_switch/config', {
-        availability_topic: 'device_topic/switch/status',
+        availability: [{ topic: 'smartbed-mqtt/status' }, { topic: 'device_topic/switch/status' }],
+        availability_mode: 'all',
         device: { ...testDevice.device },
         name: 'Switch',
         payload_available: 'online',
@@ -66,7 +68,8 @@ describe(Switch.name, () => {
       await onFunc('online');
       jest.runAllTimers();
       expect(mqtt.publish).toBeCalledWith('homeassistant/switch/device_topic_switch/config', {
-        availability_topic: 'device_topic/switch/status',
+        availability: [{ topic: 'smartbed-mqtt/status' }, { topic: 'device_topic/switch/status' }],
+        availability_mode: 'all',
         device: { ...testDevice.device },
         name: 'Switch',
         payload_available: 'online',

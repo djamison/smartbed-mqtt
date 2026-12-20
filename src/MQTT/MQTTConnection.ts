@@ -1,3 +1,4 @@
+import { BRIDGE_STATUS_TOPIC } from './bridgeStatusTopic';
 import { logError, logInfo } from '@utils/logger';
 import EventEmitter from 'events';
 import { MqttClient } from 'mqtt';
@@ -11,7 +12,7 @@ export class MQTTConnection extends EventEmitter implements IMQTTConnection {
 
     client.on('connect', () => {
       logInfo('[MQTT] Connected');
-      this.client.publish('smartbed-mqtt/status', 'online', { qos: 1, retain: true });
+      this.client.publish(BRIDGE_STATUS_TOPIC, 'online', { qos: 1, retain: true });
       this.emit('connect');
     });
 

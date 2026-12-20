@@ -1,3 +1,19 @@
+## v1.1.30-dj.1 (djamison fork)
+
+Built from ElCruncharino/smartbed-mqtt v1.1.30, plus:
+
+**Bug Fixes**
+
+- (Sleeptracker) Reuse the auth token until it expires; accept `expirationTimeSecs` as an epoch or a lifetime (upstream #104)
+- (Sleeptracker) Mark a bed's entities unavailable when the cloud can't reach it, and don't crash on a null API body (upstream PR #106)
+- (Common) Resend availability when Home Assistant comes back online (upstream PR #103)
+- (Common) Publish a retained bridge status with an MQTT last will, and include it in every entity's availability, so entities go unavailable when the add-on stops
+- (Sleeptracker) Raise `sleeptrackerRefreshFrequency` (now seconds) to at least 60
+
+**New Features**
+
+- (Sleeptracker) Cloud Connected diagnostic sensor (upstream PR #106)
+
 ## Unreleased
 
 **Bug Fixes**

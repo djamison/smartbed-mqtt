@@ -26,7 +26,8 @@ describe(Button.name, () => {
       buildSubject();
       jest.runAllTimers();
       expect(mqtt.publish).toBeCalledWith('homeassistant/button/device_topic_button/config', {
-        availability_topic: 'device_topic/button/status',
+        availability: [{ topic: 'smartbed-mqtt/status' }, { topic: 'device_topic/button/status' }],
+        availability_mode: 'all',
         device: { ...testDevice.device },
         name: 'Button',
         payload_available: 'online',
@@ -40,7 +41,8 @@ describe(Button.name, () => {
       buildSubject('config');
       jest.runAllTimers();
       expect(mqtt.publish).toBeCalledWith('homeassistant/button/device_topic_button/config', {
-        availability_topic: 'device_topic/button/status',
+        availability: [{ topic: 'smartbed-mqtt/status' }, { topic: 'device_topic/button/status' }],
+        availability_mode: 'all',
         device: { ...testDevice.device },
         name: 'Button',
         payload_available: 'online',
@@ -62,7 +64,8 @@ describe(Button.name, () => {
       await onFunc('online');
       jest.runAllTimers();
       expect(mqtt.publish).toBeCalledWith('homeassistant/button/device_topic_button/config', {
-        availability_topic: 'device_topic/button/status',
+        availability: [{ topic: 'smartbed-mqtt/status' }, { topic: 'device_topic/button/status' }],
+        availability_mode: 'all',
         device: { ...testDevice.device },
         name: 'Button',
         payload_available: 'online',

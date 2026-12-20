@@ -1,3 +1,5 @@
+> **djamison fork.** Upstream (richardhopton/smartbed-mqtt) has had no commits since February 2025. This fork builds on ElCruncharino/smartbed-mqtt and adds Sleeptracker fixes from open upstream PRs and issues; see CHANGELOG.md. Only Sleeptracker (Tempur) is tested here.
+
 # Smart Bed MQTT
 
 This project aims to enable remote control of adjustable smart beds from HomeAssistant.
@@ -64,7 +66,7 @@ e.g.
    type: tempur
 ```
 
-`sleeptrackerRefreshFrequency` is in minutes.
+`sleeptrackerRefreshFrequency` is in seconds (minimum 60). Older configs used minutes, so a value under 60 is raised to 60.
 
 ## Current features include:
 

@@ -1,4 +1,5 @@
 import { Button } from '@ha/Button';
+import { BinarySensor } from '@ha/BinarySensor';
 import { IMQTTConnection } from '@mqtt/IMQTTConnection';
 import { getSideNameFunc } from '@utils/getSideNameFunc';
 import { LastEventTimestampSensor } from './entities/LastEventTimestampSensor';
@@ -82,6 +83,13 @@ export const sleeptracker = async (mqtt: IMQTTConnection) => {
             entities: {
               deviceInfo: new DeviceInfoSensor(mqtt, deviceData).setState(device),
               helloData: new HelloDataSensor(mqtt, deviceData).setState(helloData),
+              connected: new BinarySensor(mqtt, deviceData, {
+                description: 'Cloud Connected',
+                category: 'diagnostic',
+                deviceClass: 'connectivity',
+              })
+                .setState(true)
+                .setOnline(),
             },
           };
         }
@@ -125,27 +133,27 @@ export const sleeptracker = async (mqtt: IMQTTConnection) => {
     }
   };
 
-const setControllerAvailability = (controller: Controller, online: boolean) => {
-  for (const entity of Object.values(controller.entities)) {
-    if (!entity) continue;
-    const target = entity as any;
-    if (typeof target.setOnline === 'function' && online) {
-      target.setOnline();
-    } else if (typeof target.setOffline === 'function' && !online) {
-      target.setOffline();
-    } else if (typeof target === 'object') {
-      for (const subEntity of Object.values(target)) {
-        if (!subEntity) continue;
-        const sub = subEntity as any;
-        if (typeof sub.setOnline === 'function' && online) {
-          sub.setOnline();
-        } else if (typeof sub.setOffline === 'function' && !online) {
-          sub.setOffline();
+  const setControllerAvailability = (controller: Controller, online: boolean) => {
+    for (const entity of Object.values(controller.entities)) {
+      if (!entity) continue;
+      const target = entity as any;
+      if (typeof target.setOnline === 'function' && online) {
+        target.setOnline();
+      } else if (typeof target.setOffline === 'function' && !online) {
+        target.setOffline();
+      } else if (typeof target === 'object') {
+        for (const subEntity of Object.values(target)) {
+          if (!subEntity) continue;
+          const sub = subEntity as any;
+          if (typeof sub.setOnline === 'function' && online) {
+            sub.setOnline();
+          } else if (typeof sub.setOffline === 'function' && !online) {
+            sub.setOffline();
+          }
         }
       }
     }
-  }
-};
+  };
 
   const refreshDeviceData = async () => {
     for (const bed of Object.values(beds)) {
@@ -154,6 +162,7 @@ const setControllerAvailability = (controller: Controller, online: boolean) => {
       if (smartBedControls) {
         const snapshots = await sendAdjustableBaseCommand(Commands.Status, bed.primaryUser);
         const isConnected = snapshots.length > 0;
+        (bed.entities.connected as BinarySensor | undefined)?.setState(isConnected);
         for (const controller of bed.controllers) {
           await setupPresetButtons(mqtt, bed, controller);
           await setupMassageButtons(mqtt, bed, controller);

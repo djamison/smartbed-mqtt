@@ -27,7 +27,8 @@ describe(StatefulEntity.name, () => {
 
     it('on construction', () => {
       expect(mqtt.publish).toBeCalledWith('homeassistant/sensor/device_topic_sensor/config', {
-        availability_topic: 'device_topic/sensor/status',
+        availability: [{ topic: 'smartbed-mqtt/status' }, { topic: 'device_topic/sensor/status' }],
+        availability_mode: 'all',
         device: { ...testDevice.device },
         name: 'Sensor',
         payload_available: 'online',
@@ -41,7 +42,8 @@ describe(StatefulEntity.name, () => {
       buildSubject('config');
       jest.runAllTimers();
       expect(mqtt.publish).toBeCalledWith('homeassistant/sensor/device_topic_sensor/config', {
-        availability_topic: 'device_topic/sensor/status',
+        availability: [{ topic: 'smartbed-mqtt/status' }, { topic: 'device_topic/sensor/status' }],
+        availability_mode: 'all',
         device: { ...testDevice.device },
         name: 'Sensor',
         payload_available: 'online',
@@ -60,7 +62,8 @@ describe(StatefulEntity.name, () => {
       await onFunc('online');
       jest.runAllTimers();
       expect(mqtt.publish).toBeCalledWith('homeassistant/sensor/device_topic_sensor/config', {
-        availability_topic: 'device_topic/sensor/status',
+        availability: [{ topic: 'smartbed-mqtt/status' }, { topic: 'device_topic/sensor/status' }],
+        availability_mode: 'all',
         device: { ...testDevice.device },
         name: 'Sensor',
         payload_available: 'online',

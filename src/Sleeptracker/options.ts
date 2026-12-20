@@ -22,4 +22,8 @@ export const getUsers = () => {
   }
   return [credentials];
 };
-export const getRefreshFrequency = () => options.sleeptrackerRefreshFrequency;
+// In seconds (upstream used minutes). Anything under a minute is almost certainly an old
+// minutes value, and polling the cloud that often risks being rate limited.
+export const MIN_REFRESH_SECONDS = 60;
+export const getRefreshFrequency = () =>
+  Math.max(Number(options.sleeptrackerRefreshFrequency) || 0, MIN_REFRESH_SECONDS);

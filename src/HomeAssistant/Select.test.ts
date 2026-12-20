@@ -30,7 +30,8 @@ describe(Select.name, () => {
       buildSubject();
       jest.runAllTimers();
       expect(mqtt.publish).toBeCalledWith('homeassistant/select/device_topic_select/config', {
-        availability_topic: 'device_topic/select/status',
+        availability: [{ topic: 'smartbed-mqtt/status' }, { topic: 'device_topic/select/status' }],
+        availability_mode: 'all',
         device: { ...testDevice.device },
         name: 'Select',
         options,
@@ -46,7 +47,8 @@ describe(Select.name, () => {
       buildSubject('config');
       jest.runAllTimers();
       expect(mqtt.publish).toBeCalledWith('homeassistant/select/device_topic_select/config', {
-        availability_topic: 'device_topic/select/status',
+        availability: [{ topic: 'smartbed-mqtt/status' }, { topic: 'device_topic/select/status' }],
+        availability_mode: 'all',
         device: { ...testDevice.device },
         name: 'Select',
         options,
@@ -69,7 +71,8 @@ describe(Select.name, () => {
       await onFunc('online');
       jest.runAllTimers();
       expect(mqtt.publish).toBeCalledWith('homeassistant/select/device_topic_select/config', {
-        availability_topic: 'device_topic/select/status',
+        availability: [{ topic: 'smartbed-mqtt/status' }, { topic: 'device_topic/select/status' }],
+        availability_mode: 'all',
         device: { ...testDevice.device },
         name: 'Select',
         options,

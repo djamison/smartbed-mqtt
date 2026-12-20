@@ -1,3 +1,4 @@
+import { BRIDGE_STATUS_TOPIC } from './bridgeStatusTopic';
 import { IClientOptions } from 'mqtt/types/lib/client';
 
 export default {
@@ -6,7 +7,7 @@ export default {
   username: process.env.MQTTUSER,
   password: process.env.MQTTPASSWORD,
   will: {
-    topic: 'smartbed-mqtt/status',
+    topic: BRIDGE_STATUS_TOPIC,
     payload: Buffer.from('offline'),
     qos: 1,
     retain: true,

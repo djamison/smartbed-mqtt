@@ -29,7 +29,8 @@ describe(NumberSlider.name, () => {
       buildSubject();
       jest.runAllTimers();
       expect(mqtt.publish).toBeCalledWith('homeassistant/number/device_topic_number_slider/config', {
-        availability_topic: 'device_topic/number_slider/status',
+        availability: [{ topic: 'smartbed-mqtt/status' }, { topic: 'device_topic/number_slider/status' }],
+        availability_mode: 'all',
         device: { ...testDevice.device },
         min: 0,
         max: 100,
@@ -47,7 +48,8 @@ describe(NumberSlider.name, () => {
       buildSubject({ category: 'config' });
       jest.runAllTimers();
       expect(mqtt.publish).toBeCalledWith('homeassistant/number/device_topic_number_slider/config', {
-        availability_topic: 'device_topic/number_slider/status',
+        availability: [{ topic: 'smartbed-mqtt/status' }, { topic: 'device_topic/number_slider/status' }],
+        availability_mode: 'all',
         device: { ...testDevice.device },
         min: 0,
         max: 100,
@@ -66,7 +68,8 @@ describe(NumberSlider.name, () => {
       buildSubject({ min: 1, max: 64, icon: 'mdi:waves-arrow-right' });
       jest.runAllTimers();
       expect(mqtt.publish).toBeCalledWith('homeassistant/number/device_topic_number_slider/config', {
-        availability_topic: 'device_topic/number_slider/status',
+        availability: [{ topic: 'smartbed-mqtt/status' }, { topic: 'device_topic/number_slider/status' }],
+        availability_mode: 'all',
         device: { ...testDevice.device },
         icon: 'mdi:waves-arrow-right',
         min: 1,
@@ -91,7 +94,8 @@ describe(NumberSlider.name, () => {
       await onFunc('online');
       jest.runAllTimers();
       expect(mqtt.publish).toBeCalledWith('homeassistant/number/device_topic_number_slider/config', {
-        availability_topic: 'device_topic/number_slider/status',
+        availability: [{ topic: 'smartbed-mqtt/status' }, { topic: 'device_topic/number_slider/status' }],
+        availability_mode: 'all',
         device: { ...testDevice.device },
         min: 0,
         max: 100,

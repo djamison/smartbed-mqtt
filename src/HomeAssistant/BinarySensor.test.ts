@@ -26,7 +26,8 @@ describe(BinarySensor.name, () => {
 
     it('on construction', () => {
       expect(mqtt.publish).toBeCalledWith('homeassistant/binary_sensor/device_topic_binary_sensor/config', {
-        availability_topic: 'device_topic/binary_sensor/status',
+        availability: [{ topic: 'smartbed-mqtt/status' }, { topic: 'device_topic/binary_sensor/status' }],
+        availability_mode: 'all',
         device: { ...testDevice.device },
         name: 'Binary Sensor',
         payload_available: 'online',
@@ -44,7 +45,8 @@ describe(BinarySensor.name, () => {
       await onFunc('online');
       jest.runAllTimers();
       expect(mqtt.publish).toBeCalledWith('homeassistant/binary_sensor/device_topic_binary_sensor/config', {
-        availability_topic: 'device_topic/binary_sensor/status',
+        availability: [{ topic: 'smartbed-mqtt/status' }, { topic: 'device_topic/binary_sensor/status' }],
+        availability_mode: 'all',
         device: { ...testDevice.device },
         name: 'Binary Sensor',
         payload_available: 'online',

@@ -1,3 +1,4 @@
+import { BRIDGE_STATUS_TOPIC } from '@mqtt/bridgeStatusTopic';
 import { IMQTTConnection } from '@mqtt/IMQTTConnection';
 import { safeId } from '@utils/safeId';
 import { seconds } from '@utils/seconds';
@@ -13,6 +14,7 @@ export type EntityConfig = {
   description: string;
   category?: string;
   icon?: string;
+  deviceClass?: string;
 };
 
 export class Entity implements IAvailable {
@@ -57,9 +59,11 @@ export class Entity implements IAvailable {
 
   protected discoveryState(): Record<string, any> {
     return {
-      availability_topic: this.availabilityTopic,
+      availability: [{ topic: BRIDGE_STATUS_TOPIC }, { topic: this.availabilityTopic }],
+      availability_mode: 'all',
       payload_available: ONLINE,
       payload_not_available: OFFLINE,
+      ...(this.entityConfig.deviceClass ? { device_class: this.entityConfig.deviceClass } : {}),
       ...(this.entityConfig.category ? { entity_category: this.entityConfig.category } : {}),
       ...(this.entityConfig.icon ? { icon: this.entityConfig.icon } : {}),
     };

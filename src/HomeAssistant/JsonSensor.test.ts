@@ -27,7 +27,8 @@ describe(JsonSensor.name, () => {
 
     it('on construction', () => {
       expect(mqtt.publish).toBeCalledWith('homeassistant/sensor/device_topic_json_sensor/config', {
-        availability_topic: 'device_topic/json_sensor/status',
+        availability: [{ topic: 'smartbed-mqtt/status' }, { topic: 'device_topic/json_sensor/status' }],
+        availability_mode: 'all',
         device: { ...testDevice.device },
         name: 'Json Sensor',
         payload_available: 'online',
@@ -43,7 +44,8 @@ describe(JsonSensor.name, () => {
       buildSubject({ category: 'config' });
       jest.runAllTimers();
       expect(mqtt.publish).toBeCalledWith('homeassistant/sensor/device_topic_json_sensor/config', {
-        availability_topic: 'device_topic/json_sensor/status',
+        availability: [{ topic: 'smartbed-mqtt/status' }, { topic: 'device_topic/json_sensor/status' }],
+        availability_mode: 'all',
         device: { ...testDevice.device },
         name: 'Json Sensor',
         payload_available: 'online',
@@ -64,7 +66,8 @@ describe(JsonSensor.name, () => {
       await onFunc('online');
       jest.runAllTimers();
       expect(mqtt.publish).toBeCalledWith('homeassistant/sensor/device_topic_json_sensor/config', {
-        availability_topic: 'device_topic/json_sensor/status',
+        availability: [{ topic: 'smartbed-mqtt/status' }, { topic: 'device_topic/json_sensor/status' }],
+        availability_mode: 'all',
         device: { ...testDevice.device },
         name: 'Json Sensor',
         payload_available: 'online',
@@ -81,7 +84,8 @@ describe(JsonSensor.name, () => {
     buildSubject({ valueField: '' });
     jest.runAllTimers();
     expect(mqtt.publish).toBeCalledWith('homeassistant/sensor/device_topic_json_sensor/config', {
-      availability_topic: 'device_topic/json_sensor/status',
+      availability: [{ topic: 'smartbed-mqtt/status' }, { topic: 'device_topic/json_sensor/status' }],
+      availability_mode: 'all',
       device: { ...testDevice.device },
       name: 'Json Sensor',
       payload_available: 'online',
