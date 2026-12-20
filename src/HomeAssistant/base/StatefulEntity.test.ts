@@ -90,4 +90,42 @@ describe(StatefulEntity.name, () => {
       expect(mqtt.publish).not.toBeCalledWith('device_topic/sensor/state', null);
     });
   });
+
+  describe('when Home Assistant comes back online', () => {
+    let onFunc: ((state: string) => Promise<void>) | null = null;
+
+    beforeEach(() => {
+      onFunc = null;
+      mocked(mqtt.on).mockImplementation((topic, func) => {
+        if (topic === 'homeassistant/status') onFunc = func;
+      });
+    });
+
+    it('re-sends the last state after discovery', async () => {
+      const subject = buildSubject();
+      subject.setState('kept');
+      jest.runAllTimers();
+      if (!onFunc) throw new Error('no homeassistant/status handler');
+
+      jest.resetAllMocks();
+      await onFunc('online');
+      jest.runAllTimers();
+      const topics = mocked(mqtt.publish).mock.calls.map(([topic]) => topic);
+      expect(topics.indexOf('homeassistant/sensor/device_topic_sensor/config')).toBeLessThan(
+        topics.indexOf('device_topic/sensor/state')
+      );
+      expect(mqtt.publish).toBeCalledWith('device_topic/sensor/state', 'kept');
+    });
+
+    it('sends no state when none was ever set', async () => {
+      buildSubject();
+      jest.runAllTimers();
+      if (!onFunc) throw new Error('no homeassistant/status handler');
+
+      jest.resetAllMocks();
+      await onFunc('online');
+      jest.runAllTimers();
+      expect(mqtt.publish).not.toBeCalledWith('device_topic/sensor/state', expect.anything());
+    });
+  });
 });

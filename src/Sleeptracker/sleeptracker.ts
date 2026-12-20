@@ -216,7 +216,7 @@ export const sleeptracker = async (mqtt: IMQTTConnection) => {
           bed.deviceData,
           { description: 'Refresh Now', category: 'diagnostic' },
           async () => void (await refreshDeviceData())
-        );
+        ).setOnline();
       }
     }
   };

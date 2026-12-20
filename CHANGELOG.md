@@ -1,3 +1,10 @@
+## v1.1.30-dj.3 (djamison fork)
+
+**Bug Fixes**
+
+- Refresh Now button was always unavailable: it never published its availability
+- After Home Assistant restarts or reloads MQTT, re-send each entity's last state, so values that haven't changed since (Cloud Connected, angles, massage settings…) no longer sit at "unknown"
+
 ## v1.1.30-dj.2 (djamison fork)
 
 **Security**

@@ -40,6 +40,7 @@ export class Entity implements IAvailable {
       setTimeout(() => {
         this.publishDiscovery();
         if (this.availability) this.sendAvailability(this.availability);
+        this.onHomeAssistantOnline();
       }, seconds(15));
     });
     setTimeout(() => this.publishDiscovery(), 50);
@@ -68,6 +69,9 @@ export class Entity implements IAvailable {
       ...(this.entityConfig.icon ? { icon: this.entityConfig.icon } : {}),
     };
   }
+
+  // Called after discovery is re-sent because Home Assistant (re)connected.
+  protected onHomeAssistantOnline() {}
 
   setOffline() {
     this.sendAvailability(OFFLINE);

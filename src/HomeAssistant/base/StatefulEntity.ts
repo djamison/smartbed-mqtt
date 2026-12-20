@@ -45,6 +45,13 @@ export class StatefulEntity<T> extends Entity implements IStateful<T> {
     return this;
   }
 
+  // State publishes aren't retained, so after Home Assistant restarts or reloads
+  // MQTT an unchanged value would stay "unknown" until it next changes. Re-send
+  // it shortly after discovery so HA has created the entity before it arrives.
+  protected onHomeAssistantOnline() {
+    setTimeout(() => this.resendState(), 1000);
+  }
+
   getState() {
     return this.state;
   }
