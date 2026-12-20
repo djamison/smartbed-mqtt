@@ -1,4 +1,4 @@
-FROM node:18-alpine
+FROM node:22-alpine AS build
 
 RUN apk --no-cache add git
 
@@ -6,7 +6,7 @@ COPY package.json /smartbed-mqtt/
 COPY yarn.lock /smartbed-mqtt/
 WORKDIR /smartbed-mqtt
 
-RUN yarn install
+RUN yarn install --frozen-lockfile
 
 COPY src /smartbed-mqtt/src/
 COPY tsconfig.build.json /smartbed-mqtt/
@@ -14,7 +14,10 @@ COPY tsconfig.json /smartbed-mqtt/
 
 RUN yarn build:ci
 
-FROM node:18-alpine
+# Keep only runtime dependencies for the final image.
+RUN yarn install --production --frozen-lockfile --ignore-scripts --prefer-offline
+
+FROM node:22-alpine
 
 # Add env
 ENV LANG C.UTF-8
@@ -33,8 +36,8 @@ WORKDIR /smartbed-mqtt
 COPY run.sh /smartbed-mqtt/
 RUN chmod a+x run.sh
 
-COPY --from=0 /smartbed-mqtt/node_modules /smartbed-mqtt/node_modules
-COPY --from=0 /smartbed-mqtt/dist/tsc/ /smartbed-mqtt/
+COPY --from=build /smartbed-mqtt/node_modules /smartbed-mqtt/node_modules
+COPY --from=build /smartbed-mqtt/dist/tsc/ /smartbed-mqtt/
 
 ENTRYPOINT [ "/smartbed-mqtt/run.sh" ]
 #ENTRYPOINT [ "node", "index.js" ]

@@ -1,3 +1,13 @@
+## v1.1.30-dj.2 (djamison fork)
+
+**Security**
+
+- Bump follow-redirects to 1.16.3 (auth headers could survive cross-origin redirects; every Sleeptracker login sends Basic credentials), ws to 7.5.16, brace-expansion to 1.1.22
+- Image on Node 22 LTS (was Node 18, end of life since April 2025), and ship runtime dependencies only
+- Declare tslib, which the compiled code requires but only arrived transitively
+
+Remaining: glob 7 (moderate, via mqtt's CLI help and jest) needs mqtt 5.
+
 ## v1.1.30-dj.1 (djamison fork)
 
 Built from ElCruncharino/smartbed-mqtt v1.1.30, plus:
