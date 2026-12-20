@@ -10,9 +10,13 @@ export class MQTTConnection extends EventEmitter implements IMQTTConnection {
   constructor(private client: MqttClient) {
     super();
 
+    // connectToMQTT only builds this once the first 'connect' has fired, so announce now as well
+    // as on every reconnect. Entities list this topic in their availability.
+    if (client.connected) this.publishBridgeOnline();
+
     client.on('connect', () => {
       logInfo('[MQTT] Connected');
-      this.client.publish(BRIDGE_STATUS_TOPIC, 'online', { qos: 1, retain: true });
+      this.publishBridgeOnline();
       this.emit('connect');
     });
 
@@ -30,6 +34,10 @@ export class MQTTConnection extends EventEmitter implements IMQTTConnection {
       this.emit(topic, message.toString());
     });
     this.setMaxListeners(0);
+  }
+
+  private publishBridgeOnline() {
+    this.client.publish(BRIDGE_STATUS_TOPIC, 'online', { qos: 1, retain: true });
   }
 
   publish(topic: string, message: any) {
